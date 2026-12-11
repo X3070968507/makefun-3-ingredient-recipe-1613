@@ -9,8 +9,16 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Gate mirror: one UTF-8 line of 1..160 characters, three ingredients."""
+    assert "\n" not in line and 1 <= len(line) <= 160, len(line)
+    ingredients = line.split(":", 1)[0].split(",")
+    assert len(ingredients) == 3, ingredients
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
+    validate(LINE)
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
